@@ -15,6 +15,20 @@ It shows the four things every agent memory needs:
 | **Update** | A new fact with the same key (`user.cloud`) replaces the old one, and the old one is kept as history |
 | **Admit gaps** | If nothing relevant is stored, it says so instead of guessing |
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/flow-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/flow-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/flow-dark.svg">
+  <img src="docs/flow-light.svg" width="100%" alt="A message is searched for durable facts, which are saved in SQLite. A changed fact replaces the old one, which is kept as history. On each question, memories are ranked and only relevant ones reach the agent.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/results-dark-narrow.svg">
+  <source media="(max-width: 600px)" srcset="docs/results-light-narrow.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
+  <img src="docs/results-light.svg" width="100%" alt="Relevance counts for 60 percent of the score, recency 25 percent and importance 15 percent.">
+</picture>
+
 ## Run it (Python 3.9+, nothing to install)
 
 ```bash
@@ -69,6 +83,14 @@ pip install -r requirements.txt
 ant auth login            # or: export ANTHROPIC_API_KEY=...
 python3 demo.py --live
 ```
+
+## Security view
+
+How this project maps to the [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), including what it does **not** cover.
+
+| Risk | Control in this repo | Proof | Not covered |
+|---|---|---|---|
+| **ASI06 Memory and Context Poisoning** | A changed fact replaces the old one but the history is kept, and unrelated memories never reach the model | `test_same_key_supersedes_but_keeps_history`, `test_min_relevance_filters_noise` | Planted facts: nothing checks whether a saved memory is true |
 
 ## Files
 
