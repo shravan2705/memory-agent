@@ -35,6 +35,7 @@ It shows the four things every agent memory needs:
 git clone https://github.com/shravan2705/memory-agent
 cd memory-agent
 python3 demo.py
+python3 -m unittest discover -s tests    # 12 tests
 ```
 
 The demo runs three conversations days apart, reopening the database each time as a fresh
@@ -80,7 +81,7 @@ newer facts would beat it.
 
 ```bash
 pip install -r requirements.txt
-ant auth login            # or: export ANTHROPIC_API_KEY=...
+ant auth login            # or: export ANTHROPIC_API_KEY=...  (ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart)
 python3 demo.py --live
 ```
 
